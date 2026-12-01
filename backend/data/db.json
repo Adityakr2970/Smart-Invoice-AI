@@ -1,0 +1,1206 @@
+{
+  "settings": {
+    "tolerancePercent": 1,
+    "autoApprove": true
+  },
+  "purchaseOrders": [
+    {
+      "number": "PO-5678",
+      "vendor": "ABC Ltd.",
+      "amount": 45000
+    },
+    {
+      "number": "PO-5001",
+      "vendor": "XYZ Ltd.",
+      "amount": 8000
+    },
+    {
+      "number": "PO-5002",
+      "vendor": "PQR Ltd.",
+      "amount": 3000
+    },
+    {
+      "number": "PO-5003",
+      "vendor": "Tech Solutions",
+      "amount": 83000
+    },
+    {
+      "number": "PO-5004",
+      "vendor": "Global Supplies",
+      "amount": 12000
+    },
+    {
+      "number": "PO-5005",
+      "vendor": "NextGen Corp.",
+      "amount": 28000
+    }
+  ],
+  "invoices": [
+    {
+      "id": "925f4343-e8c7-4a41-a64c-f7b7fbca1867",
+      "fileName": "From-Echoes-to-Insight.pdf",
+      "storedName": "da0d4c04-13e6-4cbf-aca6-ac982f367be7.pdf",
+      "mimeType": "application/pdf",
+      "status": "Rejected",
+      "createdAt": "2026-11-29T09:17:20.917Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": null,
+        "vendor": "From Echoes",
+        "date": null,
+        "poNumber": null,
+        "subtotal": null,
+        "tax": null,
+        "total": null,
+        "items": [],
+        "method": "rules"
+      },
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [
+        {
+          "severity": "error",
+          "code": "MISSING_FIELD",
+          "message": "Could not find the invoice number in the document."
+        },
+        {
+          "severity": "error",
+          "code": "MISSING_FIELD",
+          "message": "Could not find the total amount in the document."
+        },
+        {
+          "severity": "warning",
+          "code": "PO_NOT_FOUND",
+          "message": "No matching purchase order was found."
+        }
+      ],
+      "confidence": 30,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T10:05:55.339Z"
+      },
+      "rawText": "\n\nFrom Echoes \nto Insight\nPhysics, signal processing, and clinical interpretation in \ndiagnostic ultrasound\nMEDICAL ULTRASOUND IMAGING · LECTURE & SEMINAR\n\nBeam steering turns \nechoes into a view\nTimed delays align acoustic \nwavefronts across the tissue\nNanosecond-scale transmit delays shape and steer the beam \nwithout physical transducer movement. Steering trades off \ncoverage, frame rate, focus, and image quality.\nθ\nScan Line\nTransducer arrays dynamically adjust focal depth on both transmit and receive paths.\n\nCLINICAL PREDICTION\nSpecular Reflection\nSpecular interfaces—needle shafts, \norgan capsules—reflect sound away \nunless struck at 90 degrees.\nDoppler Frequency Shift\nDetected velocity scales with cosine \nof the insonation angle, vanishing at \nperpendicular alignment.\nRefraction Artifacts\nOblique angles at differing acoustic \nimpedance interfaces bend beams, \ncausing edge shadows and duplicate \nechoes.\nPause and predict: how does target geometry \ngovern whether an echo returns to the probe?\n\nCompounding and \nfiltering clarify images\nRaw echo data contains constructive and destructive speckle noise; combining distinct \nacquisitions suppresses random clutter while reinforcing real anatomical boundaries.\nSpatial Compounding: Acquires frames at steered angles (e.g., -15°, 0°, +15°), averaging \nthem to smooth speckle and highlight oblique specular borders.\nFrequency Compounding: Splits broadband pulses into sub-bands, averaging \ndecorrelated speckle while retaining penetration from lower frequencies.\nEdge-Preserving Filtering: Anisotropic diffusion and nonlinear filters suppress \nstationary background clutter without blurring subtle tissue interfaces.\n\nDIAGNOSTIC TRADE-OFF\nEnhancement or distortion?\nBenefit: When Smoothing Builds Confidence\nSuppresses acoustic speckle, clarifying organ borders \nand cystic lumens.\nReduces visual fatigue during prolonged scanning.\nSharpens needle guidance and deep structural margin \ndelineation.\nRisk: When Processing Masks Pathologies\nAveraging over angles reduces frame rate, smearing fast \nvalve leaflets.\nOver-filtering can erase faint microcalcifications or subtle \nthrombi.\nArtificial edge sharpening can simulate false dissection \nflaps.\nDiscussion prompt: at what threshold does image \nbeautification become clinical misinformation?\n\nCardiovascular imaging \ndemands motion & flow\nBeamforming and Doppler give real-time views of chambers, \nvalves, vessels, and blood flow; high frame rates resolve cardiac \nmotion. Echocardiography balances spatial detail and \nmillisecond temporal resolution to capture leaflet flutter, \nregional wall strain, and high-velocity jets without aliasing.\nB-MODE\nM-MODE\nCOLOR\nDOPPLER\nColor Doppler encodes direction toward probe in red and away in blue; Nyquist limits \nrequire pulse repetition tuning.\n\nOphthalmic \nimaging \nrewards \nprecision\nMicron-level \nresolution under \nstrict acoustic \nenergy limits\n\nETHICS & COGNITION\nTransducer \nTeleology\nProbe rocking, \npressure, and \nacoustic-window \noptimization need \nhuman tactility.\nHolistic Patient \nContext\nInterpreting an \nechogenic lesion \nneeds history: fever, \nsurgical scars, lab \ntrends, acute \nsymptoms.\nArtifact \nRecognition\nMirror images, side \nlobes, and acoustic \nenhancement need \nacoustic reasoning, \nnot pattern matching.\nDiagnostic \nResponsibility\nLegal and ethical \naccountability for \npatient intervention \nrests entirely with the \ninterpreting clinician.\nPause for discussion: where does automated assistance end and clinical liability begin?\n\nLearning-based analysis closes the loop\nMachine learning standardizes acquisition without replacing clinician oversight\nAcquire\nReal-time scan \nguidance assists \nprobe orientation and \nacoustic window \nscore.\nSegment\nDeep networks trace \nendocardial contours \nand measure ejection \nfractions.\nClassify\nPattern models screen \nthyroid nodules or \nhepatic steatosis \nagainst standard \ncriteria.\nReview\nClinician validates \nbounding boxes, \nreconciles artifacts, \nand authorizes \ndecisions.\nHigh performance relies on training datasets curated across diverse patient body habits and transducer vendors.\n\nThank you\nQuestions, observations, and discussion\nKey Takeaways:\nBeam steering and compounding turn raw acoustic wave physics into diagnostic \nvisibility.\nSpecialized applications balance frame rate, spatial resolution, and tissue safety.\nIntelligent algorithms streamline workflow; diagnostic authority remains human."
+    },
+    {
+      "id": "c97fe647-68a0-4109-96dd-4a759c87b0eb",
+      "fileName": "images.png",
+      "storedName": "f612c4b5-3533-4d7b-bd06-11badd9a48c4.png",
+      "mimeType": "image/png",
+      "status": "Approved",
+      "createdAt": "2026-11-29T09:20:39.890Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": null,
+        "vendor": "Future —",
+        "date": null,
+        "poNumber": "PO-0000",
+        "subtotal": 1000,
+        "tax": null,
+        "total": 1100,
+        "items": [],
+        "method": "rules"
+      },
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [
+        {
+          "severity": "error",
+          "code": "MISSING_FIELD",
+          "message": "Could not find the invoice number in the document."
+        },
+        {
+          "severity": "warning",
+          "code": "PO_NOT_FOUND",
+          "message": "No matching purchase order was found."
+        }
+      ],
+      "confidence": 60,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T09:21:43.430Z"
+      },
+      "rawText": "5\nFuture —\nJ wo\nJE [—\nLogo design $200 5 10% 5100000\nSUBTOTAL. $1000.00\npo 0000\nTOTAL $1100.00\n—\npin\nwens\ncameo mr\n. )\n"
+    },
+    {
+      "id": "9296485c-000e-4675-921c-b76497803ee9",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "dc9a3f71-2f4d-4a0e-ba52-52f5662fd9b3.pdf",
+      "mimeType": "application/pdf",
+      "status": "Approved",
+      "createdAt": "2026-11-29T09:26:51.851Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2001",
+        "vendor": "ABC Ltd.",
+        "date": "2026-11-29",
+        "poNumber": "PO-5678",
+        "subtotal": null,
+        "tax": null,
+        "total": 45000,
+        "items": [],
+        "method": "rules"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5678",
+        "vendor": "ABC Ltd.",
+        "amount": 45000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 45000,
+        "poAmount": 45000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [],
+      "confidence": 90,
+      "decision": null,
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "e4e71dd4-1a01-4288-8aa6-23be3fcf7347",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "2ed0fb47-0bb5-4bc4-b334-1e9cc10a5fbe.pdf",
+      "mimeType": "application/pdf",
+      "status": "Rejected",
+      "createdAt": "2026-11-29T09:54:00.478Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2001",
+        "vendor": "ABC Ltd.",
+        "date": "2026-11-29",
+        "poNumber": "PO-5678",
+        "subtotal": null,
+        "tax": null,
+        "total": 45000,
+        "items": [
+          {
+            "description": "Laptop",
+            "qty": 2,
+            "rate": 18000,
+            "amount": 36000
+          },
+          {
+            "description": "Mouse",
+            "qty": 6,
+            "rate": 1500,
+            "amount": 9000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5678",
+        "vendor": "ABC Ltd.",
+        "amount": 45000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 45000,
+        "poAmount": 45000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2001 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T10:06:00.248Z"
+      },
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "50187efd-ec95-4eb8-aeac-300adb2070ee",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "4402e800-c8bc-4b27-8dd6-9d15ba99872e.pdf",
+      "mimeType": "application/pdf",
+      "status": "Rejected",
+      "createdAt": "2026-11-29T09:57:12.059Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2001",
+        "vendor": "ABC Ltd.",
+        "date": "2026-11-29",
+        "poNumber": "PO-5678",
+        "subtotal": null,
+        "tax": null,
+        "total": 45000,
+        "items": [
+          {
+            "description": "Laptop",
+            "qty": 2,
+            "rate": 18000,
+            "amount": 36000
+          },
+          {
+            "description": "Mouse",
+            "qty": 6,
+            "rate": 1500,
+            "amount": 9000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5678",
+        "vendor": "ABC Ltd.",
+        "amount": 45000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 45000,
+        "poAmount": 45000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2001 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T10:06:04.184Z"
+      },
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "c15f9d62-37fe-456c-b6eb-74a48c12ea2e",
+      "fileName": "WhatsApp Image 2026-09-14 at 11.13.18.jpeg",
+      "storedName": "494e1140-d4be-4752-b39f-64a6b88cd2db.jpeg",
+      "mimeType": "image/jpeg",
+      "status": "Review",
+      "createdAt": "2026-11-29T09:59:10.602Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "MSM5093/26-27",
+        "vendor": "MSM Computer World LLP",
+        "date": "2026-04-15",
+        "poNumber": null,
+        "subtotal": 57627.12,
+        "tax": 10372.88,
+        "total": 68000,
+        "items": [
+          {
+            "description": "Laptop Asus R7 FA506NCG HN200WS",
+            "qty": 1,
+            "rate": 57627.12,
+            "amount": 57627.12
+          },
+          {
+            "description": "Mouse Lapcare Safari lll Wireless",
+            "qty": 1,
+            "rate": null,
+            "amount": null
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "PO_NOT_FOUND",
+          "message": "No matching purchase order was found."
+        }
+      ],
+      "confidence": 90,
+      "decision": null,
+      "rawText": "GST INVOICE (ORIGINAL FOR RECIPIENT)\n= MSM Computer World LLP Invoice No. eWay Bill No. | Dated |\n(©) Showroom-B 276/7A, Indira Tower, Durgakund | MSM5093/26-27 15-Apr-26\nSEE==s== Varanasi-U.P Pincode-221005, State Code-09 | Delivery Note Mode/Terms of Payment\nrr Contact (Sales) : 9839460607, 9580808096 | |\n| “Contact (Service) : 0542-2311962 Reference No. & Date. Other References |\nUdyam Registration Number : UPI57000226S 0026 dt. 15-Apr-26\nGSTIN/UIN: 09ABCFM8492K1ZL [BuyersOrderNo. | Dated\nState Name : Uttar Pradesh, Code : 09 [£3 i\nBuyer (Bill to) | Dispatch Doc No. Delivery Note Date\nBipin Prajapati\nmob-9125878317 Dispatched through Destination\nState Name + Uttar Pradesh, Code : 09 | N |\n| Terms of Delivery\nsl Description of Goods | HsN/sAC | Quantity Rate Rate | per | Disc.% Amount\nNo. (Incl. of Tax)\n1 | Laptop Asus R7 FA506NCG 84713010 1pcs 68,000.00 | 57,627.12 | pcs 57,627.12\nHN200WS |\n2 | Mouse Lapcare Safari lll 84716060 1 pes\nWireless\n| 57,627.12\nCGST (Central Tax) | 5,186.44\nSGST (State Tax) | | 5,186.44\n7] Total | 2 pes | % 68,000.00\nAmount Chargeable (in words) E&OE\nINR Sixty Eight Thousand Only\nTaxable | cesT | sesTuTGST Total\nHEN fain Bh Vale | Rate | Amount Rete | Amount | Tax Amount\n84713010 57,627.12 | 9% | 5,186.44 | 9% | 5,186.44 10,372.88\n84716060 g 9% TEU (SS NE.\nTotal 57,627.12 5,186.44 5,186.44 10,372.88\nTax Amount (in words) : INR Ten Thousand Three Hundred Seventy Two and Eighty Eight paise Only\nCompany's PAN : ABCFM8492K\nDeclaration . ; |\n1) Goods once sold are not returnable or exchangeable. 2) All | Company's Bank Details\nwarranties are provided solely by the product?s brand | Bank Name + HDFC Bank A/C 50200028235465\nJmanufacturer. For any issues, please contact the brand?s | Alc No. : 50200028235465\nauthorized service center directly. 3) MSM Computer World Branch & IFS Code : Lanka Varanasi & HDFC0001465\nholds no responsibility for product warranty, defects, or I == for MSM ComputerWorld LLP\nperformance, and not liable for any loss, damage, or 7 Zs\ninconvenience caused by the product. 4) Purchase confirms 27 2)\nunconditional acceptance of these terms. C GE)\nAuthorised Signatory\n=\nSUBJECT TO VARANASI JURISDICTION\n| This is a Computer Generated Invoice\n"
+    },
+    {
+      "id": "aaaa2b1c-11d4-4ece-a4c2-6b5eae99654c",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "8d3b299a-7062-42ec-81ae-4b72a37ae1d0.pdf",
+      "mimeType": "application/pdf",
+      "status": "Processing",
+      "createdAt": "2026-11-29T10:04:13.243Z",
+      "progress": 33,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "active"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "pending"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "pending"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "pending"
+        }
+      ],
+      "extracted": {},
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [],
+      "confidence": null,
+      "decision": null,
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "441eae94-d587-4595-9452-e9b522feac5b",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "27038e4a-35d8-48a1-aafc-6ee420a777db.pdf",
+      "mimeType": "application/pdf",
+      "status": "Rejected",
+      "createdAt": "2026-11-29T10:05:12.260Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2001",
+        "vendor": "ABC Ltd.",
+        "date": "2026-11-29",
+        "poNumber": "PO-5678",
+        "subtotal": null,
+        "tax": null,
+        "total": 45000,
+        "items": [
+          {
+            "description": "Laptop",
+            "qty": 2,
+            "rate": 18000,
+            "amount": 36000
+          },
+          {
+            "description": "Mouse",
+            "qty": 6,
+            "rate": 1500,
+            "amount": 9000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5678",
+        "vendor": "ABC Ltd.",
+        "amount": 45000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 45000,
+        "poAmount": 45000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2001 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T10:06:08.143Z"
+      },
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "4ffdf8e5-587f-48a5-a9ad-b0fa1e97a8eb",
+      "fileName": "INV-2002_XYZ_PO-5001_matches.pdf",
+      "storedName": "e29e72f7-ebf4-4358-9d58-812edd8ad9d8.pdf",
+      "mimeType": "application/pdf",
+      "status": "Approved",
+      "createdAt": "2026-11-29T10:07:48.625Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2002",
+        "vendor": "XYZ Ltd.",
+        "date": "2026-11-28",
+        "poNumber": "PO-5001",
+        "subtotal": null,
+        "tax": null,
+        "total": 8000,
+        "items": [
+          {
+            "description": "Office Chair",
+            "qty": 4,
+            "rate": 1500,
+            "amount": 6000
+          },
+          {
+            "description": "Desk Lamp",
+            "qty": 4,
+            "rate": 500,
+            "amount": 2000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5001",
+        "vendor": "XYZ Ltd.",
+        "amount": 8000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 8000,
+        "poAmount": 8000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [],
+      "confidence": 100,
+      "decision": {
+        "by": "John Doe",
+        "note": "",
+        "at": "2026-11-29T10:08:05.431Z"
+      },
+      "rawText": "\n\nXYZ Ltd.\n45 Market Road, Mumbai, MH 400001\nINVOICE\nInvoice No.: INV-2002\nDate: Nov 28, 2026\nPO Number: PO-5001\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nOffice Chair4₹1,500₹6,000\nDesk Lamp4₹500₹2,000\nTotal₹8,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "2c188dc3-6ed3-4e86-ac83-22b43c6c279d",
+      "fileName": "INV-2002_XYZ_PO-5001_matches.pdf",
+      "storedName": "e369f913-723a-4956-b3ce-5e9f87c4fc10.pdf",
+      "mimeType": "application/pdf",
+      "status": "Processing",
+      "createdAt": "2026-11-29T10:13:42.101Z",
+      "progress": 17,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "active"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "pending"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "pending"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "pending"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "pending"
+        }
+      ],
+      "extracted": {},
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [],
+      "confidence": null,
+      "decision": null
+    },
+    {
+      "id": "a71e456a-fbb6-46fa-81ea-d47e23f0e3e0",
+      "fileName": "INV-2002_XYZ_PO-5001_matches.pdf",
+      "storedName": "67a16b7d-3bec-470b-9654-7d69a29ff9e3.pdf",
+      "mimeType": "application/pdf",
+      "status": "Review",
+      "createdAt": "2026-11-29T10:16:11.556Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2002",
+        "vendor": "XYZ Ltd.",
+        "date": "2026-11-28",
+        "poNumber": "PO-5001",
+        "subtotal": null,
+        "tax": null,
+        "total": 8000,
+        "items": [
+          {
+            "description": "Office Chair",
+            "qty": 4,
+            "rate": 1500,
+            "amount": 6000
+          },
+          {
+            "description": "Desk Lamp",
+            "qty": 4,
+            "rate": 500,
+            "amount": 2000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5001",
+        "vendor": "XYZ Ltd.",
+        "amount": 8000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 8000,
+        "poAmount": 8000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2002 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": null,
+      "rawText": "\n\nXYZ Ltd.\n45 Market Road, Mumbai, MH 400001\nINVOICE\nInvoice No.: INV-2002\nDate: Nov 28, 2026\nPO Number: PO-5001\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nOffice Chair4₹1,500₹6,000\nDesk Lamp4₹500₹2,000\nTotal₹8,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "d5998351-6dc3-4a7d-8c8f-af0596761deb",
+      "fileName": "GST_Invoice.pdf",
+      "storedName": "56c2d098-7c32-4469-9272-95ade50141b9.pdf",
+      "mimeType": "application/pdf",
+      "status": "Review",
+      "createdAt": "2026-11-29T10:17:31.496Z",
+      "progress": 17,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "failed"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "pending"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "pending"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "pending"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "pending"
+        }
+      ],
+      "extracted": {},
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [
+        {
+          "severity": "error",
+          "code": "PROCESSING_FAILED",
+          "message": "Invalid number:   (charCode 32)"
+        }
+      ],
+      "confidence": 0,
+      "decision": null
+    },
+    {
+      "id": "7590d80c-b6e3-489e-8d83-a49ab7db1337",
+      "fileName": "INV-2002_XYZ_PO-5001_matches.pdf",
+      "storedName": "31731c99-e815-455d-af4f-0fb9e86f9378.pdf",
+      "mimeType": "application/pdf",
+      "status": "Review",
+      "createdAt": "2026-11-29T10:18:01.290Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2002",
+        "vendor": "XYZ Ltd.",
+        "date": "2026-11-28",
+        "poNumber": "PO-5001",
+        "subtotal": null,
+        "tax": null,
+        "total": 8000,
+        "items": [
+          {
+            "description": "Office Chair",
+            "qty": 4,
+            "rate": 1500,
+            "amount": 6000
+          },
+          {
+            "description": "Desk Lamp",
+            "qty": 4,
+            "rate": 500,
+            "amount": 2000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5001",
+        "vendor": "XYZ Ltd.",
+        "amount": 8000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 8000,
+        "poAmount": 8000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2002 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": null,
+      "rawText": "\n\nXYZ Ltd.\n45 Market Road, Mumbai, MH 400001\nINVOICE\nInvoice No.: INV-2002\nDate: Nov 28, 2026\nPO Number: PO-5001\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nOffice Chair4₹1,500₹6,000\nDesk Lamp4₹500₹2,000\nTotal₹8,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    },
+    {
+      "id": "db10f89b-4d1f-4d3b-b133-4fdb73dbb4a8",
+      "fileName": "GST_Invoice.pdf.pdf",
+      "storedName": "4c0495ca-b8a3-4d8a-9feb-9155fa6873c8.pdf",
+      "mimeType": "application/pdf",
+      "status": "Review",
+      "createdAt": "2026-11-29T10:18:17.781Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "MSM09US947",
+        "vendor": "MSM Computer World LLP",
+        "date": "2026-08-15",
+        "poNumber": null,
+        "subtotal": 41627.12,
+        "tax": 10372.88,
+        "total": 52000,
+        "items": [
+          {
+            "description": "Laptop Asus R7 FA596NCG -HN200WS T7NRCK04N336219",
+            "qty": 1,
+            "rate": null,
+            "amount": null
+          },
+          {
+            "description": "Mouse Lapcare Safari III Wireless",
+            "qty": 1,
+            "rate": null,
+            "amount": null
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": false
+      },
+      "comparison": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "PO_NOT_FOUND",
+          "message": "No unique matching purchase order was found."
+        }
+      ],
+      "confidence": 90,
+      "decision": null,
+      "rawText": "\n\nGST INVOICE\nBuyer (Bill to)\nAditya Kumar\nMob-8210512970\nState Name : Uttar Pradesh, Code : 09\nSI\nNo\n.\n1\nDescription of Goods\nLaptop Asus R7 FA596NCG\n-HN200WS\nT7NRCK04N336219\nMouse Lapcare Safari III\nWireless\nCGST (Central Tax)\nSGST (State Tax)\nTotal\nMSM Computer World LLP\nShrivastwa#B1287A Indira Tower Durgakund\nVaranasi UP Pincode-221005 Mob-9236925029\nContact (Sale): 9836486197,9530083094\nContact (Service): 0542-2371982\nUdyog Registration Number: UPTDIS02265\nGSTIN/UIN: 09ABCFM8493K1ZE\nState Name: Uttar Pradesh, Code: 09\n84713010\n84716060\nHSN/SAC\n1 pcs\n1 pcs\nQuantity\nRate\n(Incl. of Tax)\nInvoice No.\nMSM09US947\nDated 15-Aug-26\nDelivery Note\nDispatch Doc No.\nTerms of Delivery\nDispatched through\nRate\nReference No. & Date.\n0026 dt. 15-Aug-26\nBuyer's Order No.\n43000.00\nper\npcs\nDated\nDisc\n%\nDestination\nOther References\nDelivery Note Date\n(ORIGINAL FOR\nRECIPIENT)\neWayBill No.\nAmount\n41,627.12\nMode/Terms of Payment\n5,186.44\n5,186.44\n52,000.00\n2 pcs\nAmount Chargeable (in words)\nINR Sixty Eight Thousand Only\nE & O.E\nTaxable\nValue\n41,627.12\n41,627.12\n41,627.12 \nCGST\nRate\n9%\n9% \nCGST\nAmount\n5,186.44\n5,186.44\n5,186.44 \nSGST/UTGST\nRate\n9% 9% \nSGST/UTGST\nAmount\n5,186.44\n5,186.44\n5,186.44 \nTotal\nTax\nAmount\n10,372.88\n10,372.88\n10,372.88\nHSN/SAC\n84713010\n84716060\nTotal \nTax Amount (in words) : INR Ten Thousand Three Hundred Seventy Two and Eighty Eight paise Only\nCompany's PAN : ABCFM8493K\nDeclaration\n1) Goods once sold are not returnable or exchangeable. 2) All warranties are\nprovided solely by the product's brand manufacturer. For any issues, please contact\nthe brand's authorized service center directly. 3) MSM Computer World holds no\nresponsibility for product warranty, defects, or inconvenience caused by the product.\n4) Purchase confirms unconditional acceptance of these terms.\nCompany's Bank Details\nBank Name : HDFC BANK A/C 50200320235485\nA/c No. : 50200320235485\nBranch & IFS Code : Lanka Varanasi & HDFC0001248\nfor MSM Computer World LLP\nAuthorised Signatory\nSUBJECT TO VARANASI JURISDICTION\nThis is a Computer Generated Invoice"
+    },
+    {
+      "id": "4e60490e-5a1c-4a64-ba46-9265b62ba750",
+      "fileName": "INV-2001_ABC_PO-5678_matches.pdf",
+      "storedName": "4d2eb91f-4265-41f3-8414-93d3c4b8d558.pdf",
+      "mimeType": "application/pdf",
+      "status": "Approved",
+      "createdAt": "2026-11-29T10:20:56.163Z",
+      "progress": 100,
+      "steps": [
+        {
+          "key": "uploaded",
+          "label": "Document Uploaded",
+          "status": "done"
+        },
+        {
+          "key": "ocr",
+          "label": "Text Extraction (OCR)",
+          "status": "done"
+        },
+        {
+          "key": "extraction",
+          "label": "AI Data Extraction",
+          "status": "done"
+        },
+        {
+          "key": "po_matching",
+          "label": "Purchase Order Matching",
+          "status": "done"
+        },
+        {
+          "key": "validation",
+          "label": "Invoice Validation",
+          "status": "done"
+        },
+        {
+          "key": "decision",
+          "label": "Final Decision",
+          "status": "done"
+        }
+      ],
+      "extracted": {
+        "invoiceNumber": "INV-2001",
+        "vendor": "ABC Ltd.",
+        "date": "2026-11-29",
+        "poNumber": "PO-5678",
+        "subtotal": null,
+        "tax": null,
+        "total": 45000,
+        "items": [
+          {
+            "description": "Laptop",
+            "qty": 2,
+            "rate": 18000,
+            "amount": 36000
+          },
+          {
+            "description": "Mouse",
+            "qty": 6,
+            "rate": 1500,
+            "amount": 9000
+          }
+        ],
+        "method": "openai"
+      },
+      "po": {
+        "found": true,
+        "number": "PO-5678",
+        "vendor": "ABC Ltd.",
+        "amount": 45000,
+        "matchedBy": "po_number"
+      },
+      "comparison": {
+        "invoiceAmount": 45000,
+        "poAmount": 45000,
+        "difference": 0,
+        "percent": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "code": "DUPLICATE",
+          "message": "Invoice INV-2001 from this vendor already exists."
+        }
+      ],
+      "confidence": 70,
+      "decision": {
+        "by": "Manual Reviewer",
+        "note": "",
+        "at": "2026-11-29T10:21:15.953Z"
+      },
+      "rawText": "\n\nABC Ltd.\n123 Business Street, New York, NY 10001\nINVOICE\nInvoice No.: INV-2001\nDate: Nov 29, 2026\nPO Number: PO-5678\nBill To:\nTech Solutions\nDescriptionQtyRateAmount\nLaptop2₹18,000₹36,000\nMouse6₹1,500₹9,000\nTotal₹45,000\nThank you for your business!  (Sample invoice for testing Invoice AI)"
+    }
+  ]
+}
